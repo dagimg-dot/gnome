@@ -14,10 +14,11 @@ GNOME draws no title bar for any app. GTK apps get one from GTK; every other app
 
 ## Use it
 
-```zig
-// build.zig.zon
-.gnome = .{ .path = "../gnome" },
+```sh
+zig fetch --save git+https://github.com/dagimg-dot/gnome
+```
 
+```zig
 // build.zig
 exe.root_module.addImport("gnome", b.dependency("gnome", .{ .target = target, .optimize = optimize }).module("gnome"));
 ```
@@ -106,3 +107,7 @@ From libadwaita 1.10, in points:
 - libadwaita 1.10's own style sheet, as shipped in Fedora 45
 - xdg-shell, from wayland-protocols
 - GNOME 51 itself, driven with a real pointer and keyboard through nanoui's title bar
+
+## License
+
+MIT. It isn't part of GNOME or made by it.
